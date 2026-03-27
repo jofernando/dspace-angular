@@ -1,0 +1,142 @@
+.outras-comunidades {
+  padding: 60px 16px;
+  background: #ffffff;
+}
+
+.outras-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  gap: 40px;
+  align-items: start;
+
+  /* MOBILE FIRST */
+  grid-template-columns: 1fr;
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+  .outras-comunidades {
+    padding: 100px 0;
+  }
+
+  .outras-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .outras-texto {
+    grid-column: span 2; // texto ocupa topo inteiro
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1200px) {
+  .outras-container {
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+
+  .outras-texto {
+    grid-column: auto;
+  }
+}
+
+/* ========================
+   TEXTO ESQUERDA
+======================== */
+
+.outras-texto h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #8A0DBA;
+  margin-bottom: 20px;
+
+  /* MOBILE FIRST (Figma) */
+  font-size: 40px;
+  line-height: 1.08;
+}
+
+/* Tablet e Desktop */
+@media (min-width: 768px) {
+  .outras-texto h2 {
+    font-size: clamp(40px, 4vw, 42px);
+    line-height: 1.2;
+  }
+}
+
+.outras-texto p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  color: #000000;
+
+  /* MOBILE (Figma) */
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* Tablet e Desktop */
+@media (min-width: 768px) {
+  .outras-texto p {
+    font-size: clamp(20px, 1.2vw, 22px);
+    line-height: 1.5;
+  }
+}
+
+/* ========================
+   CARDS (PADRÃO CREJAS)
+======================== */
+
+.outras-card {
+  background: #FEE6FE;                 // mesmo fundo do crejas
+  border: 1px solid #8A0DBA;           // mesma borda
+  border-radius: 20px;
+  padding: 25px;
+  min-height: 240px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.3s ease;
+}
+
+.outras-card:hover {
+  transform: translateY(-5px);
+}
+
+.outras-card h3 {
+  font-size: 24px;                     // mesmo tamanho do crejas
+  font-weight: 700;
+  color: #8A0DBA;                       // mesmo vinho do crejas
+  margin-bottom: 15px;
+}
+
+.outras-card p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+  text-align: left;
+  flex-grow: 1;
+  hyphens: auto;
+}
+
+/* ========================
+   BOTÃO (IGUAL CREJAS)
+======================== */
+
+.btn-acessar {
+  align-self: flex-start;
+  margin-top: 20px;
+
+  background: #8A0DBA;                  // vinho sólido igual crejas
+  color: #ffffff;
+  padding: 10px 26px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: 0.3s ease;
+}
+
+.btn-acessar:hover {
+  background: #8A0DBA;                  // hover igual crejas
+}

@@ -15,6 +15,15 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 import { RootModule } from '../../app/root.module';
 
+import { CollectionPageComponent } from './app/collection-page/collection-page.component';
+import { HomePageComponent } from './app/home-page/home-page.component';
+import { SearchComponent } from './app/shared/search/search.component';
+import { SearchSidebarComponent } from './app/shared/search/search-sidebar/search-sidebar.component';
+import { SearchFiltersComponent } from './app/shared/search/search-filters/search-filters.component';
+import { SearchFilterComponent } from './app/shared/search/search-filters/search-filter/search-filter.component';
+import { ComcolPageLogoComponent } from './app/shared/comcol/comcol-page-logo/comcol-page-logo.component';
+
+
 const DECLARATIONS = [
 ];
 
@@ -32,6 +41,13 @@ const DECLARATIONS = [
     StoreRouterConnectingModule,
     TranslateModule,
     FormsModule,
+    CollectionPageComponent,
+    HomePageComponent,
+    SearchComponent,
+    SearchSidebarComponent,
+    SearchFiltersComponent,
+    SearchFilterComponent,
+    ComcolPageLogoComponent,
   ],
   providers: [
     provideHttpClient(withInterceptorsFromDi()),

@@ -1,37 +1,151 @@
-<header id="main-site-header">
-  <div class="container h-100 d-flex flex-row align-items-center justify-content-between gapx-3 gapy-2" id="main-site-header-container">
-    <!-- Logo and navbar wrapper -->
-    <div id="header-left"
-      [attr.role]="(isMobile$ | async) ? 'navigation' : 'presentation'"
-      [attr.aria-label]="(isMobile$ | async) ? ('nav.main.description' | translate) : null"
-         class="h-100 flex-fill d-flex flex-row flex-nowrap justify-content-start align-items-center gapx-3 flex-grow-1">
-      <a class="d-block my-2 my-md-0" routerLink="/home" [attr.aria-label]="'home.title' | translate" role="button" tabindex="0">
-        <img id="header-logo" src="assets/images/dspace-logo.svg" [attr.alt]="'menu.header.image.logo' | translate"/>
+<!-- HEADER SUPERIOR (BRANCO) -->
+<header id="social-header"
+        class="py-3"
+        style="background-color:#FFFFFF; color:black; --bs-link-color:#000; --bs-link-hover-color:#000;">
+
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+
+      <!-- LOGO DINÂMICA -->
+      <a class="d-inline-flex align-items-center"
+         routerLink="/home"
+         [attr.aria-label]="'home.title' | translate">
+
+        <img id="header-logo"
+             [src]="config.logo"
+             alt="CREJA Logo"
+             class="img-fluid d-block">
       </a>
-      @if ((isMobile$ | async) !== true) {
-        <nav class="navbar navbar-expand p-0 align-items-stretch align-self-stretch flex-grow-1 flex-shrink-1" id="desktop-navbar" [attr.aria-label]="'nav.main.description' | translate">
-          <ds-navbar></ds-navbar>
-        </nav>
-      }
-    </div>
-    <!-- Search bar and other menus -->
-    <div id="header-right" class="h-100 d-flex flex-row flex-nowrap flex-shrink-0 justify-content-end align-items-center gapx-1 ms-auto">
-      <ds-search-navbar></ds-search-navbar>
-      <div role="toolbar" class="h-100 d-flex flex-row flex-nowrap align-items-center gapx-1">
+
+      <div role="menubar"
+           aria-label="Ações do cabeçalho"
+           class="d-flex align-items-center flex-wrap justify-content-center justify-content-md-end gap-2">
+
         <ds-lang-switch></ds-lang-switch>
         <ds-context-help-toggle></ds-context-help-toggle>
         <ds-impersonate-navbar></ds-impersonate-navbar>
         <ds-auth-nav-menu></ds-auth-nav-menu>
+
       </div>
 
-      @if ((isMobile$ | async)) {
-        <div id="mobile-navbar-toggler" class="d-block d-lg-none ms-3">
-          <button id="navbar-toggler" class="btn btn-transparent" type="button" (click)="toggleNavbar()"
-            [attr.aria-label]="'nav.toggle' | translate" aria-controls="collapsible-mobile-navbar" [attr.aria-expanded]="(isNavBarCollapsed$ | async) !== true">
-            <span class="fas fa-bars fa-fw fa-xl toggler-icon" aria-hidden="true"></span>
-          </button>
-        </div>
-      }
     </div>
   </div>
+</header>
+
+
+<!-- NAVBAR PRINCIPAL -->
+<header class="py-1 site-nav"
+        [style.background-color]="config.color"
+        style="color:#fff;">
+
+  <nav class="container" aria-label="Menu principal">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <span class="d-lg-none"></span>
+
+      <!-- Botão hamburguer -->
+      <button
+        type="button"
+        class="navbar-toggler d-inline-flex d-lg-none align-items-center"
+        aria-label="Abrir menu"
+        (click)="toggleNav()"
+        [attr.aria-expanded]="isNavOpen">
+
+        <span class="hamburger" [class.open]="isNavOpen">
+          <span></span><span></span><span></span>
+        </span>
+
+      </button>
+    </div>
+
+    <!-- MENU -->
+    <div class="custom-nav nav-collapsible d-lg-flex"
+         [class.open]="isNavOpen"
+         (click)="closeNav()">
+
+      <!-- MENU DINÂMICO -->
+      <a class="nav-link"
+         [routerLink]="config.home"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a class="nav-link"
+         [routerLink]="config.sobre"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Sobre
+      </a>
+
+
+      <!-- MENU NORMAL -->
+      <ng-container *ngIf="currentCommunity !== 'crejao'">
+
+        <a class="nav-link"
+          [routerLink]="config.collections?.pesquisas"
+          routerLinkActive="active">
+          Pesquisas e Memórias
+        </a>
+
+        <a class="nav-link"
+          [routerLink]="config.collections?.praticas"
+          routerLinkActive="active">
+          Práticas Alfabetizadoras
+        </a>
+
+        <a class="nav-link"
+          [routerLink]="config.collections?.vozes"
+          routerLinkActive="active">
+          Vozes da EJA
+        </a>
+
+        <a class="nav-link"
+           routerLink="/redes"
+           routerLinkActive="active">
+          Redes
+        </a>
+
+      </ng-container>
+
+
+      <!-- MENU CREJÃO -->
+      <ng-container *ngIf="currentCommunity === 'crejao'">
+
+        <a class="nav-link"
+           routerLink="/paulo-freire-home"
+           routerLinkActive="active">
+          CREJA Paulo Freire
+        </a>
+
+        <a class="nav-link"
+           routerLink="/ipf-home"
+           routerLinkActive="active">
+          CREJA Instituto Paulo Freire
+        </a>
+
+        <a class="nav-link"
+           routerLink="/home"
+           routerLinkActive="active">
+          CREJA ALFA-EJA Brasil
+        </a>
+
+        <a class="nav-link"
+           routerLink="/redes-creja"
+           routerLinkActive="active">
+          Redes
+        </a>
+
+      </ng-container>
+
+      <!-- FIXO -->
+      <a class="nav-link"
+         routerLink="/ajuda-alfa-eja"
+         routerLinkActive="active">
+        Ajuda
+      </a>
+
+    </div>
+
+  </nav>
 </header>

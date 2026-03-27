@@ -44,6 +44,17 @@ import { PROCESS_MODULE_PATH } from './process-page/process-page-routing.paths';
 import { viewTrackerResolver } from './statistics/angulartics/dspace/view-tracker.resolver';
 import { provideSubmissionState } from './submission/provide-submission-state';
 import { SUGGESTION_MODULE_PATH } from './suggestions-page/suggestions-page-routing-paths';
+import { CrejaHomeComponent } from '../themes/custom/app/creja-home/creja-home.component';
+import { RedesComponent } from '../themes/custom/app/redes/redes.component';
+import { SobreCrejaComponent } from '../themes/custom/app/sobre-o-creja/sobre-o-creja.component';
+import { IpfComponent } from '../themes/custom/app/sobre-o-creja/ipf/ipf.component';
+import { PauloFreireComponent } from '../themes/custom/app/sobre-o-creja/paulo-freire/paulo-freire.component';
+import { BannerComponent } from '../themes/custom/app/creja-home/banner/banner.component';
+import { IpfHomeComponent } from '../themes/custom/app/ipf-home/ipf-home.component';
+import { PauloFreireHomeComponent } from '../themes/custom/app/paulo-freire-home/paulo-freire-home.component';
+import { SaibaMaisCrejaComponent } from '../themes/custom/app/saiba-mais-creja/saiba-mais-creja.component';
+import { RedesCrejaComponent } from '../themes/custom/app/redes-creja/redes-creja.component';
+import { AjudaAlfaEjaComponent } from '../themes/alfaejabrasil/app/ajuda-alfa-eja/ajuda-alfa-eja.component';
 
 export const APP_ROUTES: Route[] = [
   { path: INTERNAL_SERVER_ERROR, component: ThemedPageInternalServerErrorComponent },
@@ -123,6 +134,41 @@ export const APP_ROUTES: Route[] = [
         loadChildren: () => import('./item-page/item-page-routes')
           .then((m) => m.ROUTES),
         canActivate: [endUserAgreementCurrentUserGuard],
+      },
+      {
+        path: 'redes',
+        component: RedesComponent,
+        canActivate: [endUserAgreementCurrentUserGuard],
+      },
+      {
+        path: 'sobre-o-creja',
+        component: SobreCrejaComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
+      },
+      {
+        path: 'sobre-o-creja-ipf',
+        component: IpfComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
+      },
+      {
+        path: 'sobre-o-creja-paulo-freire',
+        component: PauloFreireComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
+      },
+      {
+        path: 'banner',
+        component: BannerComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
+      },
+      {
+        path: 'redes-creja',
+        component: RedesCrejaComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
+      },
+      {
+        path: 'ajuda-alfa-eja',
+        component: AjudaAlfaEjaComponent,
+        canActivate: [ endUserAgreementCurrentUserGuard ]
       },
       {
         path: 'entities/:entity-type',
@@ -287,6 +333,22 @@ export const APP_ROUTES: Route[] = [
         loadChildren: () => import('./external-login-email-confirmation-page/external-login-email-confirmation-page-routes')
           .then((m) => m.ROUTES),
         canActivate: [notAuthenticatedGuard],
+      },
+      {
+        path: 'creja-home',
+        component: CrejaHomeComponent,
+      },
+      {
+        path: 'ipf-home',
+        component: IpfHomeComponent,
+      },
+      {
+        path: 'paulo-freire-home',
+        component: PauloFreireHomeComponent,
+      },
+      {
+        path: 'saiba-mais-creja',
+        component: SaibaMaisCrejaComponent,
       },
       { path: '**', pathMatch: 'full', component: ThemedPageNotFoundComponent },
     ],

@@ -1,0 +1,97 @@
+.home-social-section {
+  padding: 65px 16px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .home-social-section {
+    padding: 80px 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-social-section {
+    padding: 100px 0;
+  }
+}
+
+/* ========================
+   TÍTULO
+======================== */
+
+.social-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin-bottom: 30px;
+}
+
+/* ========================
+   WRAPPER
+======================== */
+
+.social-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // 👈 mantém alinhamento natural
+  gap: 90px;
+  flex-wrap: wrap;
+}
+
+.social-wrapper a {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========================
+   ITEM PADRÃO
+======================== */
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 20px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.social-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* ========================
+   ITEM ALFA (LOGO)
+======================== */
+
+.social-item-alfa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ajuste visual fino do logo */
+.social-item-alfa img {
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  margin-top: 16px; // 👈 ajuste fino pra alinhar visualmente
+}
+
+/* ========================
+   HOVER
+======================== */
+
+.social-item:hover {
+  opacity: 0.8;
+  transform: translateY(-3px);
+}
